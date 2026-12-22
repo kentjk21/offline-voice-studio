@@ -3,7 +3,12 @@ import {pipeline, env} from '../vendor/transformers.min.js';
 const root = new URL('../', import.meta.url).href;
 const net = self.fetch.bind(self);
 // Send every model request to the local models folder instead of the internet
-const toLocal = (u, o) => net(String(u.url || u).replace(/^https:\/\/huggingface\.co\/(.+?)\/resolve\/main\//, root + 'models/$1/'), o);
+const toLocal = async (u, o) => {
+  const url = String(u.url || u), local = url.replace(/^https:\/\/huggingface\.co\/(.+?)\/resolve\/main\//, root + 'models/$1/');
+  const r = await net(local, o);
+  // If this site does not have the voice file, get it from the original source
+  return r.ok || local === url ? r : net(url, o);
+};
 // A mixed voice is a weighted average of two real voice files
 self.fetch = async (u, o) => {
   const m = String(u.url || u).match(/^(.*\/)[ab]~(\w+)~(\w+)~(\d+)\.bin$/);

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinig Studio</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css"></head><body>
+<nav><h2>Tinig Studio</h2><a href="#tts">Text to speech</a><a href="#voices">Voices</a><a href="#history">History</a><a href="#settings">Settings</a><a href="#about">About</a></nav>
+<main>
+<section id="tts"><h1>Text to speech</h1><p>Turn your words into spoken audio. <b id="current"></b></p>
+<textarea id="text" rows="10" maxlength="20000" placeholder="Type or paste your text here. Generate natural-sounding Tagalog, English, or Taglish speech using your selected male voice."></textarea>
+<div class="row"><small id="count"></small><button id="paste">Paste</button><button id="clear">Clear</button></div>
+<div class="row"><label>Language <select id="lang"><option value="tl">Tagalog</option><option value="en">English</option><option value="taglish">Taglish</option></select></label>
+<label>Speed <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1"> <output id="speedOut"></output></label></div>
+<div class="row"><button id="go" class="primary">Generate speech</button><button id="cancel" hidden>Cancel</button></div>
+<progress id="bar" max="1" value="0" hidden></progress><p id="msg" role="status"></p>
+<div id="player" hidden><audio id="audio" controls></audio><div class="row"><button id="stop">Stop</button><label>Playback speed <select id="rate"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label><a id="download" class="btn">Download WAV</a></div></div></section>
+<section id="voices"><h1>Voices</h1><div class="row"><input id="vsearch" placeholder="Search voices"><select id="vfilter"><option value="">All languages</option><option value="tl">Tagalog and Taglish</option><option value="en">English</option></select></div><div id="cards"></div></section>
+<section id="history"><h1>History</h1><div class="row"><input id="hsearch" placeholder="Search past text"><button class="wipe">Delete all</button></div><div id="list"></div></section>
+<section id="settings"><h1>Settings</h1><div class="row"><button id="theme">Switch light or dark</button><button id="keep">Save current voice, language and speed as my default</button><button class="wipe">Delete all history</button></div><p id="status"></p>
+<p>Sound comes out of your device’s usual speaker. Pitch, stability, similarity and expressiveness controls are left out because these voices have no real setting for them.</p></section>
+<section id="about"><h1>About</h1><p>Version 1.0. Your text and audio stay on this device. English voices: Kokoro. Tagalog voice: Meta MMS, free for non-commercial use only.</p></section>
+</main><script type="module" src="js/app.js"></script></body></html>
